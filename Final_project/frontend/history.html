@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="tabs">
+    <a href="index.html">Upload Invoice</a>
+    <a href="pending.html">Pending Review</a>
+    <a href="flagged.html">Flagged</a>
+    <a href="accepted.html">Accepted</a>
+    <a href="history.html" class="active">History</a>
+</nav>
+
+<h2>Invoice History</h2>
+
+<div id="historyList" class="container-box">No History</div>
+
+<script>
+async function loadHistory() {
+
+    try {
+        const res = await fetch("http://127.0.0.1:5000/history/all");
+        const data = await res.json();
+
+        let html = "";
+
+        html += "<h3>Accepted Invoices</h3>";
+        html += buildTable(data.accepted);
+
+        html += "<h3>Flagged Invoices</h3>";
+        html += buildTable(data.flagged);
+
+        document.getElementById("historyList").innerHTML = html;
+
+    } catch (err) {
+        console.error(err);
+        document.getElementById("historyList").innerHTML = "<p>Error loading history.</p>";
+    }
+}
+
+function buildTable(items) {
+    if (!items || items.length === 0) return "<p>No records.</p>";
+
+    let html = `
+        <table class="data-table">
+            <tr>
+                <th>Invoice #</th>
+                <th>Client</th>
+                <th>Total</th>
+                <th>Expected</th>
+                <th>Difference</th>
+                <th>Status</th>
+            </tr>
+    `;
+
+    items.forEach(r => {
+        html += `
+            <tr>
+                <td>${r.invoice_number}</td>
+                <td>${r.client}</td>
+                <td>${r.amount}</td>
+                <td>${r.expected}</td>
+                <td>${r.difference}</td>
+                <td>${r.status}</td>
+            </tr>
+        `;
+    });
+
+    html += "</table>";
+
+    return html;
+}
+
+loadHistory();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!---<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Invoice Processing System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="title">Invoice Processing System</div>
+    <div class="subtitle">Automated invoice processing with RAG + LLM validation</div>
+</header>
+
+<nav class="tabs">
+    <a href="index.html" id="tab-upload">Upload Invoice</a>
+    <a href="pending.html" id="tab-pending">Pending Review</a>
+    <a href="flagged.html" id="tab-flagged">Flagged</a>
+    <a href="accepted.html" id="tab-accepted">Accepted</a>
+    <a href="history.html" id="tab-history">History</a>
+</nav>
+
+<section class="content">
+
+    <h2>Upload Invoice</h2>
+    <p>Upload invoice documents (PDF) for automated processing & validation.</p>
+
+    <div class="upload-box" id="drop-area">
+        <p>Drop invoice files here or click to browse</p>
+        <input type="file" id="invoiceFile" accept=".pdf">
+    </div>
+
+    <h3>Upload Services Sheet</h3>
+    <p>Upload the Excel sheet containing all services & pricing rules.</p>
+
+    <input type="file" id="serviceSheet" accept=".xlsx" class="file-input">
+
+    <button id="processBtn" class="process-btn">Process Invoice</button>
+
+    <h3>Preview</h3>
+    <div id="preview" class="preview-box"></div>
+
+    <h3>Output</h3>
+    <div id="result" class="result-box"></div>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>--->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Invoice Intelligence Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="brand">
+        <h2>Invoice AI</h2>
+        <p class="tag">Processing System</p>
+    </div>
+
+    <ul class="menu">
+        <li data-page="upload" class="active">Upload Invoice</li>
+        <li data-page="flagged">Flagged</li>
+        <li data-page="accepted"> Accepted</li>
+        <li data-page="history"> History</li>
+    </ul>
+
+</div>
+
+<!-- MAIN CONTENT AREA -->
+<div class="main">
+
+    <header>
+        <h1 id="page-title">Upload Invoice</h1>
+    </header>
+
+    <div class="content">
+
+        <!-- UPLOAD SECTION -->
+        <section id="page-upload" class="page-section">
+            <div class="card">
+                <h2>Upload Invoice</h2>
+                <label>Upload Invoice PDF</label>
+                <input type="file" id="invoiceFile" accept="application/pdf"/>
+
+                <label>Upload Services Sheet (.xlsx)</label>
+                <input type="file" id="serviceSheet" accept=".xlsx"/>
+
+                <button id="processBtn">Process Invoice</button>
+
+                <div id="preview" class="preview-box"></div>
+                <div id="result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- FLAGGED SECTION -->
+        <section id="page-flagged" class="page-section hidden">
+            <div class="card">
+                <h2>Flagged Invoices</h2>
+                <div id="flaggedList">Loading…</div>
+            </div>
+        </section>
+
+        <!-- ACCEPTED SECTION -->
+        <section id="page-accepted" class="page-section hidden">
+            <div class="card">
+                <h2>Accepted Invoices</h2>
+                <div id="acceptedList">Loading…</div>
+            </div>
+        </section>
+
+        <!-- HISTORY SECTION -->
+        <section id="page-history" class="page-section hidden">
+            <div class="card">
+                <h2>Invoice History</h2>
+                <div id="historyList">Loading…</div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+</body>
+</html>
+

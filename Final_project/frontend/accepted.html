@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Accepted Invoices</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="tabs">
+    <a href="index.html">Upload Invoice</a>
+    <a href="pending.html">Pending Review</a>
+    <a href="flagged.html">Flagged</a>
+    <a href="accepted.html" class="active">Accepted</a>
+    <a href="history.html">History</a>
+</nav>
+
+<h2>Accepted Invoices</h2>
+
+<div id="acceptedList" class="container-box">No Accepted Invoices Record</div>
+
+<script>
+// =======================
+// LOAD ACCEPTED INVOICES
+// =======================
+async function loadAccepted() {
+    try {
+        const res = await fetch("http://127.0.0.1:5000/history/accepted");
+        const data = await res.json();
+
+        if (data.length === 0) {
+            document.getElementById("acceptedList").innerHTML = "<p>No accepted invoices yet.</p>";
+            return;
+        }
+
+        let html = `
+            <table class="data-table">
+                <tr>
+                    <th>Invoice</th>
+                    <th>Client</th>
+                    <th>Total</th>
+                    <th>Expected</th>
+                    <th>Difference</th>
+                    <th>Date</th>
+                </tr>
+        `;
+
+        data.forEach(r => {
+            html += `
+                <tr>
+                    <td>${r.invoice_number}</td>
+                    <td>${r.client}</td>
+                    <td>${r.total}</td>
+                    <td>${r.expected}</td>
+                    <td style="color:green;">${r.difference}</td>
+                    <td>${r.timestamp}</td>
+                </tr>
+            `;
+        });
+
+        html += "</table>";
+        document.getElementById("acceptedList").innerHTML = html;
+
+    } catch (err) {
+        console.error("Load error:", err);
+        document.getElementById("acceptedList").innerHTML = "<p>Error loading data.</p>";
+    }
+}
+
+loadAccepted();
+</script>
+
+</body>
+</html>

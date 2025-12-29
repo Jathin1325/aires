@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Flagged Invoices</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+
+<nav class="tabs">
+    <a href="index.html">Upload Invoice</a>
+    <a href="pending.html">Pending Review</a>
+    <a href="flagged.html" class="active">Flagged</a>
+    <a href="accepted.html">Accepted</a>
+    <a href="history.html">History</a>
+</nav>
+
+<h2>Flagged Invoices</h2>
+<div id="flaggedList">No Flagged Invoices Record</div>
+
+<script>
+async function loadFlagged() {
+    let response = await fetch("http://127.0.0.1:5000/history/flagged");
+    let items = await response.json();
+
+    if (items.length === 0) {
+        document.getElementById("flaggedList").innerHTML = "<p>No flagged invoices.</p>";
+        return;
+    }
+
+    let html = "<table border='1' cellpadding='8'><tr><th>Invoice</th><th>Client</th><th>Total</th><th>Expected</th><th>Difference</th><th>Date</th></tr>";
+
+    items.forEach(i => {
+        html += `
+            <tr>
+                <td>${i.invoice_number}</td>
+                <td>${i.client}</td>
+                <td>${i.total}</td>
+                <td>${i.expected}</td>
+                <td>${i.difference}</td>
+                <td>${i.timestamp}</td>
+            </tr>
+        `;
+    });
+
+    html += "</table>";
+    document.getElementById("flaggedList").innerHTML = html;
+}
+
+loadFlagged();
+</script>
+
+</body>
+</html>
